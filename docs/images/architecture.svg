@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" width="1000" height="580" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<rect width="1000" height="580" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="20" y="190" width="120" height="170" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="80" y="215" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Workstation</text>
+<text x="80" y="245" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="middle">Terraform</text>
+<text x="80" y="271" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="middle">AWS CLI</text>
+<text x="80" y="297" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="middle">SSH</text>
+<text x="80" y="323" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="middle">Git</text>
+<rect x="200" y="20" width="780" height="545" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="216" y="44" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#334155" text-anchor="start">AWS  eu-central-1  ·  default VPC  ·  3 EC2 servers with Elastic IPs</text>
+<rect x="230" y="70" width="330" height="340" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+<text x="246" y="94" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#166534" text-anchor="start">tools  (t3.large)</text>
+<rect x="250" y="110" width="140" height="30" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.2"/>
+<text x="320.0" y="129.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#1e293b" text-anchor="middle">Nexus</text>
+<rect x="400" y="110" width="140" height="30" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.2"/>
+<text x="470.0" y="129.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#1e293b" text-anchor="middle">Docker registry :5000</text>
+<rect x="250" y="150" width="140" height="30" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.2"/>
+<text x="320.0" y="169.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#1e293b" text-anchor="middle">Prometheus</text>
+<rect x="400" y="150" width="140" height="30" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.2"/>
+<text x="470.0" y="169.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#1e293b" text-anchor="middle">Grafana</text>
+<rect x="250" y="190" width="140" height="30" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.2"/>
+<text x="320.0" y="209.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#1e293b" text-anchor="middle">cAdvisor</text>
+<rect x="400" y="190" width="140" height="30" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.2"/>
+<text x="470.0" y="209.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#1e293b" text-anchor="middle">GitLab Runner</text>
+<rect x="250" y="230" width="140" height="30" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.2"/>
+<text x="320.0" y="249.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#1e293b" text-anchor="middle">node_exporter</text>
+<rect x="400" y="230" width="140" height="30" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.2"/>
+<text x="470.0" y="249.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#1e293b" text-anchor="middle">Caddy (HTTPS)</text>
+<text x="246" y="290" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Nexus: raw artifacts (zips) and Docker images</text>
+<text x="246" y="310" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Prometheus is bound to localhost (SSH tunnel)</text>
+<text x="246" y="330" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Runner executes CI jobs in Docker containers</text>
+<rect x="620" y="70" width="330" height="150" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2"/>
+<text x="636" y="94" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#9a3412" text-anchor="start">gitlab  (t3.medium, 4 GB swap)</text>
+<rect x="640" y="110" width="140" height="30" rx="8" fill="#ffedd5" stroke="#fdba74" stroke-width="1.2"/>
+<text x="710.0" y="129.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#1e293b" text-anchor="middle">GitLab CE</text>
+<rect x="790" y="110" width="140" height="30" rx="8" fill="#ffedd5" stroke="#fdba74" stroke-width="1.2"/>
+<text x="860.0" y="129.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#1e293b" text-anchor="middle">Caddy (HTTPS)</text>
+<rect x="640" y="150" width="140" height="30" rx="8" fill="#ffedd5" stroke="#fdba74" stroke-width="1.2"/>
+<text x="710.0" y="169.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#1e293b" text-anchor="middle">node_exporter</text>
+<text x="636" y="205" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Low-memory GitLab config, TLS by Caddy</text>
+<rect x="620" y="250" width="330" height="160" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="636" y="274" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="start">wp  (t3.small)</text>
+<rect x="640" y="290" width="140" height="30" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="710.0" y="309.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#1e293b" text-anchor="middle">WordPress image</text>
+<rect x="790" y="290" width="140" height="30" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="860.0" y="309.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#1e293b" text-anchor="middle">MariaDB</text>
+<rect x="640" y="330" width="140" height="30" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="710.0" y="349.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#1e293b" text-anchor="middle">Caddy (HTTPS)</text>
+<rect x="790" y="330" width="140" height="30" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="860.0" y="349.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#1e293b" text-anchor="middle">cAdvisor</text>
+<rect x="640" y="370" width="140" height="30" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="710.0" y="389.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#1e293b" text-anchor="middle">node_exporter</text>
+<path d="M140 275 L228 275" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="184" y="262" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">apply, ssh</text>
+<path d="M560 150 L618 150" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="589" y="140" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">scrape</text>
+<path d="M560 205 L618 185" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="589" y="186" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">jobs</text>
+<path d="M560 315 L618 315" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="589" y="305" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">scrape</text>
+<path d="M560 345 L618 345" stroke="#15803d" stroke-width="1.8" fill="none" marker-end="url(#g)"/>
+<text x="589" y="337" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">SSH deploy</text>
+<path d="M618 388 L560 388" stroke="#15803d" stroke-width="1.8" fill="none" marker-end="url(#g)" stroke-dasharray="5 4"/>
+<text x="589" y="380" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">docker pull</text>
+<rect x="230" y="430" width="720" height="115" rx="10" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.2"/>
+<text x="246" y="454" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#6b21a8" text-anchor="start">DNS and TLS</text>
+<text x="246" y="478" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">A records:  wp.  gitlab.  nexus.  registry.  grafana.  &lt;your-domain&gt;  →  Elastic IPs (created once, outside Terraform)</text>
+<text x="246" y="500" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Caddy requests and renews Let&#x27;s Encrypt certificates automatically for every name.</text>
+<text x="246" y="522" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Security groups: SSH only from your IP; exporters and CI SSH only between lab servers.</text>
+</svg>

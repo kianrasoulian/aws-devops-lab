@@ -1,0 +1,9 @@
+{
+  email {$ACME_EMAIL}
+  # While testing repeatedly, uncomment to avoid Let's Encrypt rate limits:
+  # acme_ca https://acme-staging-v02.api.letsencrypt.org/directory
+}
+
+gitlab.{$DOMAIN} {
+  reverse_proxy gitlab:80
+}

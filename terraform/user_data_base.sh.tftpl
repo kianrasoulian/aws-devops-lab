@@ -1,0 +1,24 @@
+#!/bin/bash
+set -euo pipefail
+
+hostnamectl set-hostname ${hostname}
+
+# Swap file: lets memory-hungry apps survive short spikes
+if [ "${swap_gb}" -gt 0 ]; then
+  fallocate -l ${swap_gb}G /swapfile
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  # Prefer RAM; use swap only under real pressure
+  echo 'vm.swappiness=10' > /etc/sysctl.d/99-swappiness.conf
+  sysctl -p /etc/sysctl.d/99-swappiness.conf
+fi
+
+apt-get update -y
+apt-get install -y docker.io docker-compose-v2 prometheus-node-exporter
+systemctl enable --now docker
+usermod -aG docker ubuntu
+
+# Directories for the Compose stacks (filled by scripts/deploy-stack.sh)
+install -d -o ubuntu -g ubuntu /opt/gitlab /opt/tools

@@ -1,0 +1,104 @@
+#!/bin/bash
+set -euo pipefail
+
+hostnamectl set-hostname wp
+
+apt-get update -y
+apt-get install -y docker.io docker-compose-v2 prometheus-node-exporter
+systemctl enable --now docker
+usermod -aG docker ubuntu
+
+install -d -o ubuntu -g ubuntu /opt/wordpress
+cd /opt/wordpress
+
+# Random DB passwords are generated on the server, never stored in Terraform state
+cat > .env <<EOF
+DB_PASSWORD=$(openssl rand -hex 16)
+DB_ROOT_PASSWORD=$(openssl rand -hex 16)
+WP_IMAGE_TAG=
+EOF
+chmod 600 .env
+
+cat > Caddyfile <<'EOF'
+{
+  email ${acme_email}
+  # While testing repeatedly, uncomment to avoid Let's Encrypt rate limits:
+  # acme_ca https://acme-staging-v02.api.letsencrypt.org/directory
+}
+
+${domain} {
+  reverse_proxy wordpress:80
+}
+EOF
+
+cat > docker-compose.yml <<'EOF'
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: $${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: $${DB_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: $${DB_PASSWORD}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HOME', 'https://${domain}');
+        define('WP_SITEURL', 'https://${domain}');
+        define('FORCE_SSL_ADMIN', true);
+    volumes:
+      - wp_data:/var/www/html
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - wordpress
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  cadvisor:
+    image: ghcr.io/google/cadvisor:v0.61.0
+    restart: unless-stopped
+    privileged: true
+    devices:
+      - /dev/kmsg
+    command:
+      - --docker_only=true
+      - --housekeeping_interval=30s
+    mem_limit: 256m
+    ports:
+      - "8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+
+volumes:
+  db_data:
+  wp_data:
+  caddy_data:
+  caddy_config:
+EOF
+
+chown -R ubuntu:ubuntu /opt/wordpress
+docker compose up -d

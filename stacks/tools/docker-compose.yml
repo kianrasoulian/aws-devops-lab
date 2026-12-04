@@ -1,0 +1,89 @@
+# Tools server: Nexus (artifacts + Docker registry), Prometheus, Grafana,
+# cAdvisor, GitLab Runner, Caddy (reverse proxy + automatic HTTPS).
+services:
+  nexus:
+    image: sonatype/nexus3:latest   # pin an exact version for anything beyond a lab
+    restart: unless-stopped
+    volumes:
+      - nexus_data:/nexus-data
+
+  prometheus:
+    image: prom/prometheus:latest
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+    ports:
+      - "127.0.0.1:9090:9090"   # localhost only; reach it with an SSH tunnel
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    mem_limit: 512m
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+
+  grafana:
+    image: grafana/grafana-oss:latest
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+    environment:
+      GF_SERVER_ROOT_URL: https://grafana.${DOMAIN}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    mem_limit: 384m
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+
+  cadvisor:
+    image: ghcr.io/google/cadvisor:v0.61.0
+    restart: unless-stopped
+    privileged: true
+    devices:
+      - /dev/kmsg
+    command:
+      - --docker_only=true
+      - --housekeeping_interval=30s
+    mem_limit: 256m
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+
+  gitlab-runner:
+    image: gitlab/gitlab-runner:latest
+    restart: unless-stopped
+    mem_limit: 256m
+    volumes:
+      - runner_config:/etc/gitlab-runner
+      # SECURITY: gives every CI job root-equivalent access to this host's Docker.
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - nexus
+      - grafana
+    environment:
+      DOMAIN: ${DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  nexus_data:
+  prometheus_data:
+  grafana_data:
+  runner_config:
+  caddy_data:
+  caddy_config:

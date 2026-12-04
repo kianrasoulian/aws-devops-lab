@@ -1,0 +1,22 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# Secrets and local files
+.env
+!.env.example
+*.pem
+*.key
+id_*
+!id_*.pub.example
+*.rendered.yml
+
+# Backups and build output
+backup/
+dist/
+build-ctx/
+.DS_Store

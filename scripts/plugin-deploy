@@ -1,0 +1,75 @@
+#!/bin/bash
+# Forced command for the CI deploy key (installed as /usr/local/bin/plugin-deploy).
+# The CI job can only run: deploy <x.y.z> | confirm <x.y.z> | rollback | status
+set -euo pipefail
+set -f    # no glob expansion of untrusted arguments
+
+# Step 1: the SSH forced command runs as "deploy"; re-run as root with the original arguments
+if [ "$(id -u)" -ne 0 ]; then
+  exec sudo -n /usr/local/bin/plugin-deploy ${SSH_ORIGINAL_COMMAND:-}
+fi
+
+# Step 2: configuration
+REGISTRY_HOST=""
+[ -f /etc/plugin-deploy.conf ] && . /etc/plugin-deploy.conf
+[ -n "$REGISTRY_HOST" ] || { echo "REGISTRY_HOST missing in /etc/plugin-deploy.conf" >&2; exit 1; }
+
+ACTION="${1:-}"
+VERSION="${2:-}"
+SLUG="mirror-sync"
+DIR=/opt/wordpress
+ENVF="$DIR/.env"
+STATE=/opt/plugin-deploy
+IMAGE_REPO="${REGISTRY_HOST}/mirror-sync-wp"
+SEMVER='^[0-9]+\.[0-9]+\.[0-9]+$'
+
+current_tag() {
+  grep -E '^WP_IMAGE_TAG=' "$ENVF" | tail -n1 | cut -d= -f2 | tr -d '[:space:]' || true
+}
+
+# Step 3: keep exactly one WP_IMAGE_TAG line, whatever the file looked like before
+set_tag() {
+  [[ "$1" =~ $SEMVER ]] || { echo "bad tag: $1" >&2; exit 1; }
+  sed -i '/^WP_IMAGE_TAG=/d' "$ENVF"
+  if [ -s "$ENVF" ] && [ -n "$(tail -c1 "$ENVF")" ]; then echo >> "$ENVF"; fi
+  echo "WP_IMAGE_TAG=$1" >> "$ENVF"
+}
+
+compose_up() { (cd "$DIR" && docker compose up -d wordpress); }
+
+# Step 4: the four allowed actions
+case "$ACTION" in
+  deploy)
+    [[ "$VERSION" =~ $SEMVER ]] || { echo "bad version" >&2; exit 2; }
+    PREV="$(current_tag)"
+    docker pull "$IMAGE_REPO:$VERSION"      # fails before touching anything if the image is missing
+    set_tag "$VERSION"
+    compose_up
+    echo "deployed $VERSION (was: ${PREV:-unknown})"
+    ;;
+  confirm)
+    [[ "$VERSION" =~ $SEMVER ]] || { echo "bad version" >&2; exit 2; }
+    mkdir -p "$STATE"
+    echo "$VERSION" > "$STATE/last_good"      # only a version that passed the smoke test lands here
+    echo "confirmed $VERSION as last good"
+    ;;
+  rollback)
+    [ -s "$STATE/last_good" ] || { echo "no confirmed version" >&2; exit 1; }
+    GOOD="$(head -n1 "$STATE/last_good" | tr -d '[:space:]')"
+    set_tag "$GOOD"
+    compose_up
+    echo "rolled back to $GOOD"
+    ;;
+  status)
+    PLUGIN_FILE="$(docker volume inspect wordpress_wp_data --format '{{ .Mountpoint }}')/wp-content/plugins/$SLUG/$SLUG.php"
+    if [ -f "$PLUGIN_FILE" ]; then
+      grep -m1 -iE '^[[:space:]]*\*?[[:space:]]*Version:' "$PLUGIN_FILE" | sed -E 's/.*Version:[[:space:]]*//' | tr -d '\r'
+    else
+      echo "not installed"
+    fi
+    ;;
+  *)
+    echo "usage: deploy <x.y.z> | confirm <x.y.z> | rollback | status" >&2
+    exit 2
+    ;;
+esac

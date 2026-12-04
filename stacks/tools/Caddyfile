@@ -1,0 +1,19 @@
+{
+  email {$ACME_EMAIL}
+  # While testing repeatedly, uncomment to avoid Let's Encrypt rate limits:
+  # acme_ca https://acme-staging-v02.api.letsencrypt.org/directory
+}
+
+nexus.{$DOMAIN} {
+  reverse_proxy nexus:8081
+}
+
+# Docker registry connector of Nexus (repository "wp-images", HTTP port 5000).
+# Port 5000 is not published on the host; Caddy reaches it on the Compose network.
+registry.{$DOMAIN} {
+  reverse_proxy nexus:5000
+}
+
+grafana.{$DOMAIN} {
+  reverse_proxy grafana:3000
+}
